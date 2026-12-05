@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="page-intro"><h1>{{ title }}</h1><p>{{ subtitle }}</p></section>
+<div class="panel"><div class="panel-head"><h3>Add New Medicine</h3></div><form method="post" class="form-grid">
+{% for name,label,typ in fields %}<div class="field"><label>{{ label }}</label><input name="{{ name }}" type="{{ typ }}" {% if typ=="number" %}step="0.01"{% endif %} {% if name=="name" %}required{% endif %}></div>{% endfor %}
+<div class="field action-field"><label>&nbsp;</label><button class="primary">＋ Add Medicine</button></div></form></div>
+<div class="panel"><div class="panel-head"><h3>Medicine List</h3><span class="count">{{ items|length }} records</span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Medicine</th><th>Company</th><th>Batch</th><th>Buy ₹</th><th>Sell ₹</th><th>Stock</th><th>Expiry</th><th>Action</th></tr></thead><tbody>
+{% for x in items %}<tr><td>{{ x.id }}</td><td><b>{{ x.name }}</b></td><td>{{ x.company }}</td><td>{{ x.batch_no }}</td><td>{{ "%.2f"|format(x.purchase_price) }}</td><td>{{ "%.2f"|format(x.selling_price) }}</td><td>{{ x.quantity }}</td><td>{{ x.expiry_date }}</td><td><a class="delete" href="{{ url_for('delete_medicine',item_id=x.id) }}" onclick="return confirm('Delete this medicine?')">Delete</a></td></tr>{% else %}<tr><td colspan="9" class="empty">No medicines added yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<section class="welcome"><div><span class="pill">OVERVIEW</span><h1>Welcome to Dashboard 👋</h1><p>Manage your medical store from one place.</p></div><div class="today">{{ "Today" }}<b>{{ now if now else "" }}</b></div></section>
+<div class="cards">
+<div class="stat"><div class="stat-top"><span>Total Medicines</span><i>💊</i></div><strong>{{ stats.medicines }}</strong><small>Medicine records</small></div>
+<div class="stat"><div class="stat-top"><span>Total Customers</span><i>👥</i></div><strong>{{ stats.customers }}</strong><small>Registered customers</small></div>
+<div class="stat"><div class="stat-top"><span>Today's Sales</span><i>₹</i></div><strong>₹ {{ "%.2f"|format(stats.sales) }}</strong><small>Sales amount today</small></div>
+<div class="stat"><div class="stat-top"><span>Today's Purchase</span><i>🧾</i></div><strong>₹ {{ "%.2f"|format(stats.purchase) }}</strong><small>Purchase amount today</small></div>
+<div class="stat warning"><div class="stat-top"><span>Low Stock</span><i>⚠</i></div><strong>{{ stats.low }}</strong><small>Need stock refill</small></div>
+<div class="stat danger"><div class="stat-top"><span>Expired Medicines</span><i>⏰</i></div><strong>{{ stats.expired }}</strong><small>Check expiry immediately</small></div>
+</div>
+<div class="grid-two"><section class="panel"><div class="panel-head"><div><h3>Recent Sales</h3><p>Latest billing records</p></div><a href="{{ url_for('sales') }}">View all →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Medicine</th><th>Qty</th><th>Total</th><th>Date</th></tr></thead><tbody>
+{% for x in recent %}<tr><td>{{ x.customer or "Walk-in" }}</td><td>{{ x.medicine_name }}</td><td>{{ x.quantity }}</td><td>₹ {{ "%.2f"|format(x.total) }}</td><td>{{ x.entry_date }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No sales recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Low Stock Alert</h3><p>Medicines below minimum stock</p></div><a href="{{ url_for('stock') }}">Manage →</a></div>
+<div class="alert-list">{% for x in low_items %}<div class="alert-row"><div><b>{{ x.name }}</b><small>{{ x.company or "No company" }}</small></div><span class="stock-badge">{{ x.quantity }} left</span></div>{% else %}<div class="empty">All medicine stocks are sufficient.</div>{% endfor %}</div></section></div>
+{% endblock %}

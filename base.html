@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or "MAHALAXMI MEDICAL STORE" }}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="brand-icon">✚</div><div><b>MAHALAXMI</b><small>MEDICAL STORE</small></div></div>
+<div class="nav-caption">MAIN MENU</div>
+<a href="{{ url_for('dashboard') }}" class="nav">▦ <span>Dashboard</span></a>
+<div class="nav-caption">MANAGEMENT</div>
+<a href="{{ url_for('medicines') }}" class="nav">💊 <span>Medicine Management</span></a>
+<a href="{{ url_for('stock') }}" class="nav">📦 <span>Stock IN / OUT</span></a>
+<a href="{{ url_for('customers') }}" class="nav">👥 <span>Customers</span></a>
+<a href="{{ url_for('suppliers') }}" class="nav">🚚 <span>Suppliers</span></a>
+<a href="{{ url_for('purchases') }}" class="nav">🧾 <span>Purchase Entry & History</span></a>
+<a href="{{ url_for('sales') }}" class="nav">🛒 <span>Sales & Billing</span></a>
+<a href="{{ url_for('expenses') }}" class="nav">💼 <span>Expenses</span></a>
+<a href="{{ url_for('payments') }}" class="nav">💳 <span>Payments</span></a>
+<a href="{{ url_for('reports') }}" class="nav">📊 <span>Reports</span></a>
+<div class="sidebar-bottom"><a class="logout" href="{{ url_for('logout') }}">↪ Logout</a></div></aside>
+<main class="main"><header class="topbar"><div><span class="eyebrow">PHARMACY MANAGEMENT SYSTEM</span><h2>{{ title or "Dashboard" }}</h2></div><div class="profile"><span class="avatar">A</span><span><b>{{ session.get('user','Admin') }}</b><small>Administrator</small></span></div></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>© {{ 2026 }} MAHALAXMI MEDICAL STORE <span>Offline Pharmacy Software</span></footer></main></div></body></html>

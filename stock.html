@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>Stock IN / OUT</h1>
+    <p>Manage medicine stock quantity</p>
+</section>
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Update Medicine Stock</h3>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div class="field">
+            <label>Select Medicine</label>
+            <select name="medicine_id" required>
+                <option value="">Choose Medicine</option>
+                {% for x in items %}
+                <option value="{{ x.id }}">
+                    {{ x.name }} (Current Stock: {{ x.quantity }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="1" required>
+        </div>
+
+        <div class="field">
+            <label>Stock Type</label>
+            <select name="type" required>
+                <option value="IN">Stock IN (+)</option>
+                <option value="OUT">Stock OUT (-)</option>
+            </select>
+        </div>
+
+        <div class="field action-field">
+            <label>&nbsp;</label>
+            <button class="primary" type="submit">Update Stock</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Current Medicine Stock</h3>
+        <span class="count">{{ items|length }} records</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Medicine</th>
+                    <th>Company</th>
+                    <th>Batch</th>
+                    <th>Available Stock</th>
+                    <th>Expiry</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for x in items %}
+                <tr>
+                    <td>{{ x.id }}</td>
+                    <td><b>{{ x.name }}</b></td>
+                    <td>{{ x.company }}</td>
+                    <td>{{ x.batch_no }}</td>
+                    <td>{{ x.quantity }}</td>
+                    <td>{{ x.expiry_date }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">No medicines available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
